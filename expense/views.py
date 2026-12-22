@@ -114,9 +114,13 @@ def payment1(request):
     if status == 'created':
         payment = Payment(
             user=user,
+            amount=DATA['amount'] / 100,  # Razorpay amounts are in paise
             razorpay_id=id,
             razorpay_payment_status=status
 
         )
         payment.save()
-    return render(request, 'payment.html', {'razorpay_key_id': settings.RAZOR_KEY_ID})
+    return render(request, 'payment.html', {
+        'razorpay_key_id': settings.RAZOR_KEY_ID,
+        'order_id': id,
+    })
