@@ -119,4 +119,4 @@ def payment1(request):
 
         )
         payment.save()
-    return render(request, 'payment.html')
+    return render(request, 'payment.html', {'razorpay_key_id': settings.RAZOR_KEY_ID})
