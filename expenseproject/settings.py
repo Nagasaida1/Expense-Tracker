@@ -10,10 +10,14 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
+import os
 from pathlib import Path
+
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env')
 TEMPLATES_DIR =BASE_DIR/'templates'
 STATIC_DIR = BASE_DIR/'static'
 
@@ -22,7 +26,7 @@ STATIC_DIR = BASE_DIR/'static'
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-+4^*458s+j4xgw++#olz^n8za2_gk00mg#u&3fj=_p0ebudnma'
+SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -81,10 +85,10 @@ WSGI_APPLICATION = 'expenseproject.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'expensedb',
-        'USER':'root',
-        'PASSWORD':'@Velpula1704',
-        'PORT':'3306',
+        'NAME': os.environ.get('DB_NAME', 'expensedb'),
+        'USER': os.environ.get('DB_USER', 'root'),
+        'PASSWORD': os.environ['DB_PASSWORD'],
+        'PORT': os.environ.get('DB_PORT', '3306'),
     }
 }
 
@@ -131,5 +135,5 @@ STATICFILES_DIRS = [STATIC_DIR]
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-RAZOR_KEY_ID='rzp_test_npe0UzHqDMQBYM'
-RAZOR_KEY_SECRET='BcnXdP6skpheyhdiD8U7FwEs'
+RAZOR_KEY_ID = os.environ.get('RAZORPAY_KEY_ID', '')
+RAZOR_KEY_SECRET = os.environ.get('RAZORPAY_KEY_SECRET', '')
